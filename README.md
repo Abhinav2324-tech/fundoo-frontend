@@ -1,6 +1,8 @@
 # Fundoo Notes Frontend
 
-The React web app for Fundoo Notes, a private workspace for organizing notes, labels, and reminders. The interface uses HTML, CSS, and JavaScript with React, React Router, and Vite.
+Fundoo Notes is a personal note-taking web app for capturing ideas, keeping track of tasks, and finding what you wrote later. After signing in, you get a private workspace where you can pin important notes, group related notes with labels, and set reminders that appear in the app with a chime. You can also import notes from an existing Excel workbook.
+
+This repository contains the browser interface, built with HTML, CSS, JavaScript, React, React Router, and Vite. The app connects to the Spring Boot backend for account access and to save your notes, labels, and reminders.
 
 [Browse the frontend source on develop](https://github.com/Abhinav2324-tech/fundoo-frontend/tree/develop) · [Backend setup and API reference](https://github.com/Abhinav2324-tech/fundoo-backend)
 
