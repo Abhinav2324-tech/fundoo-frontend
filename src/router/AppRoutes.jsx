@@ -5,6 +5,8 @@ import { LoginPage, RegisterPage, VerifyEmailPage } from '../pages/AuthPages.jsx
 
 import { ForgotPasswordPage, ResetPasswordPage } from '../pages/RecoveryPages.jsx';
 
+import { NotesPage } from '../pages/NotesPage.jsx';
+
 function RequireAuth() {
   const { token, user, checkError } = useAuth();
   if (user) return <Outlet />;
@@ -27,7 +29,7 @@ export default function AppRoutes() {
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route element={<RequireAuth />}>
         <Route element={<WorkspaceLayout />}>
-          <Route index element={<h1>Your notes</h1>} />
+          <Route index element={<NotesPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
