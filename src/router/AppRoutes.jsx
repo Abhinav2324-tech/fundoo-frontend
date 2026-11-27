@@ -1,0 +1,32 @@
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { WorkspaceLayout } from '../components/WorkspaceLayout.jsx';
+import { useAuth } from '../hooks/useAuth.jsx';
+import { LoginPage, RegisterPage, VerifyEmailPage } from '../pages/AuthPages.jsx';
+
+function RequireAuth() {
+  const { token, user, checkError } = useAuth();
+  if (user) return <Outlet />;
+  if (!token) return <Navigate to="/login" replace />;
+  return (
+    <main className="screen-message">
+      {checkError ? <><p role="alert">{checkError}</p><button className="button button-secondary"
+        onClick={() => window.location.reload()}>Try again</button></> : <p role="status">Opening your notes…</p>}
+    </main>
+  );
+}
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
+      <Route element={<RequireAuth />}>
+        <Route element={<WorkspaceLayout />}>
+          <Route index element={<h1>Your notes</h1>} />
+        </Route>
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
