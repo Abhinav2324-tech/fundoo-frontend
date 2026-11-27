@@ -1,0 +1,26 @@
+import { PencilLine } from 'lucide-react';
+
+const dateFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
+function backgroundFor(color) {
+  const clean = /^#[0-9a-f]{6}$/i.test(color) ? color : '#FFFFFF';
+  const [red, green, blue] = [1, 3, 5].map((index) => Number.parseInt(clean.slice(index, index + 2), 16));
+  const brightness = .2126 * red + .7152 * green + .0722 * blue;
+  return brightness >= 165 ? clean : 'color-mix(in srgb, ' + clean + ' 40%, white)';
+}
+
+export function NoteCard({ note, onEdit }) {
+  return (
+    <article className="note-card" style={{ '--note-color': backgroundFor(note.color) }}>
+      <button type="button" className="note-card-open" onClick={() => onEdit(note)}>
+        <span className="note-card-title">
+          <span>{note.title || 'Untitled note'}</span><PencilLine size={17} aria-hidden="true" />
+        </span>
+        {note.content && <span className="note-card-body">{note.content}</span>}
+      </button>
+      <footer className="note-card-footer">
+        <time dateTime={note.updatedAt}>{dateFormat.format(new Date(note.updatedAt))}</time>
+      </footer>
+    </article>
+  );
+}
