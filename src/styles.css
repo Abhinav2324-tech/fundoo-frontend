@@ -377,3 +377,27 @@ a:hover { color: #103c35; }
 .note-menu-panel button:hover { background: #e8f2ed; }
 .note-menu-panel .text-danger { color: #902e2b; }
 .dialog-copy { color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+
+.sidebar-labels { min-width: 0; }
+.sidebar-label-heading { display: flex; align-items: center; justify-content: space-between; padding-left: .85rem; }
+.sidebar-label-heading h2 { font-size: .91rem; color: #b8d4cd; font-weight: 800; }
+.sidebar-labels nav a > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-labels nav svg { flex: 0 0 auto; }
+.note-labels { display: flex; flex-wrap: wrap; list-style: none; gap: .35rem; padding: 0; margin: .1rem 1.05rem .35rem; }
+.note-labels li { color: #234e49; border-radius: 1rem; background: #224d3f12; padding: .19rem .48rem; font-size: .82rem; font-weight: 760; overflow-wrap: anywhere; }
+.inline-form { display: flex; align-items: end; flex-wrap: wrap; gap: .48rem; }
+.inline-form .field { flex: 1 1 12rem; }
+.label-manager-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.label-manager-list li { padding: .48rem 0; border-bottom: 1px solid var(--line); }
+.label-manager-row { display: flex; align-items: center; gap: .25rem; }
+.label-manager-row > span { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.label-delete { display: grid; gap: .6rem; padding: .75rem; background: #fdf1ee; border-radius: .68rem; color: #76342d; }
+.label-checklist { display: grid; gap: .35rem; border: 0; padding: 0; margin: 0; }
+.label-checklist label { display: flex; gap: .55rem; align-items: center; padding: .57rem; border-radius: .64rem; background: #f0f5f2; cursor: pointer; overflow-wrap: anywhere; }
+.label-checklist input { accent-color: #236053; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 760px) {
+  .sidebar-label-heading { padding-left: 0; justify-content: center; }
+  .sidebar-label-heading h2 { display: none; }
+}
