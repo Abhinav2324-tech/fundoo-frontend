@@ -401,3 +401,30 @@ a:hover { color: #103c35; }
   .sidebar-label-heading { padding-left: 0; justify-content: center; }
   .sidebar-label-heading h2 { display: none; }
 }
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  width: min(100%, 25rem);
+  flex: 1 1 auto;
+  min-height: 2.8rem;
+  margin-right: auto;
+  padding: .18rem .65rem .18rem .85rem;
+  border: 1px solid #cedcd6;
+  border-radius: .78rem;
+  color: #46625f;
+  background: #fff;
+}
+.search-bar:focus-within { outline: 2px solid #32877a; outline-offset: 1px; }
+.search-bar > svg { flex: 0 0 auto; }
+.search-bar input { width: 100%; padding: .38rem 0; border: 0; outline: none; color: var(--ink); background: transparent; }
+.search-bar input::placeholder { color: #52686c; }
+.search-bar input::-webkit-search-cancel-button { display: none; }
+.search-bar .icon-button { width: 1.9rem; height: 1.9rem; }
+@media (max-width: 540px) {
+  .notes-toolbar { gap: .55rem; }
+  .search-bar { padding-left: .55rem; gap: .4rem; }
+  .search-bar > svg { width: 17px; }
+  .layout-switch .icon-button { width: 1.9rem; }
+}

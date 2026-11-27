@@ -1,24 +1,31 @@
 import { useEffect, useState } from 'react';
 import { listNotes } from '../services/noteService.js';
 
-export function useNotes(token, { status = 'ACTIVE', labelId, labelRevision } = {}) {
-  const [result, setResult] = useState({ notes: null, error: '' });
+export function useNotes(token, { status = 'ACTIVE', labelId, labelRevision, query = '' } = {}) {
+  const key = JSON.stringify([status, labelId, query]);
+  const [result, setResult] = useState({ key: null, notes: null, error: '' });
   const [version, setVersion] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    listNotes(token, { status, labelId, signal: controller.signal })
-      .then((notes) => { if (!controller.signal.aborted) setResult({ notes, error: '' }); })
+    const load = () => listNotes(token, { status, labelId, query, signal: controller.signal })
+      .then((notes) => { if (!controller.signal.aborted) setResult({ key, notes, error: '' }); })
       .catch((error) => {
-        if (!controller.signal.aborted) setResult({ notes: null, error: error.message });
+        if (!controller.signal.aborted) setResult({ key, notes: null, error: error.message });
       });
-    return () => controller.abort();
-  }, [token, status, labelId, labelRevision, version]);
+
+    const debounce = query ? setTimeout(load, 240) : null;
+    if (!debounce) load();
+    return () => {
+      clearTimeout(debounce);
+      controller.abort();
+    };
+  }, [token, key, status, labelId, query, labelRevision, version]);
 
   function refresh() {
-    setResult((current) => current.error ? { notes: null, error: '' } : current);
+    setResult((current) => current.error ? { key, notes: null, error: '' } : current);
     setVersion((current) => current + 1);
   }
 
-  return { ...result, refresh };
+  return { notes: result.key === key ? result.notes : null, error: result.key === key ? result.error : '', refresh };
 }
