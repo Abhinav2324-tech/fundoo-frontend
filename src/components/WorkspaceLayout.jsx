@@ -5,6 +5,7 @@ import { ManageLabelsDialog } from './LabelDialogs.jsx';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { Brand } from './Brand.jsx';
+import { ReminderAlerts } from './ReminderAlerts.jsx';
 
 export function WorkspaceLayout() {
   const { user, token, signOut } = useAuth();
@@ -49,6 +50,7 @@ export function WorkspaceLayout() {
         </div>
       </aside>
       <main className="workspace-main" id="main-content"><Outlet context={{ labels }} /></main>
+      <ReminderAlerts key={user.id} token={token} accountId={user.id} />
       {managingLabels && <ManageLabelsDialog token={token} labels={labels} onDismiss={() => setManagingLabels(false)} />}
     </div>
   );

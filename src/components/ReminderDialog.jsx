@@ -23,7 +23,7 @@ export function ReminderDialog({ note, onSave, onDismiss }) {
   return (
     <Modal title={note.reminderAt ? 'Edit reminder' : 'Set reminder'} busy={busy} onDismiss={onDismiss}>
       <form className="form-stack" onSubmit={submit}>
-        <p className="dialog-copy">Fundoo Notes will send an email at the date and time you choose.</p>
+        <p className="dialog-copy">Get an email reminder and an alert with a chime while Fundoo Notes is open.</p>
         <label className="field">
           <span>Date and time</span>
           <input name="at" type="datetime-local" defaultValue={localDateTime(note.reminderAt)}
