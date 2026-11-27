@@ -1,8 +1,9 @@
 import { request } from '../utils/apiClient.js';
 
-export function listNotes(token, { status = 'ACTIVE', labelId, signal } = {}) {
+export function listNotes(token, { status = 'ACTIVE', labelId, query, signal } = {}) {
   const params = new URLSearchParams({ status });
   if (labelId) params.set('labelId', labelId);
+  if (query) params.set('q', query);
   return request('/notes?' + params, { token, signal });
 }
 

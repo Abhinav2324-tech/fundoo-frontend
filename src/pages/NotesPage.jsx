@@ -1,4 +1,4 @@
-import { Archive, LayoutGrid, Plus, Rows3, StickyNote, Trash2 } from 'lucide-react';
+import { Archive, LayoutGrid, Plus, Rows3, Search, StickyNote, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { LabelNoteDialog } from '../components/LabelDialogs.jsx';
@@ -7,6 +7,7 @@ import { FormError } from '../components/AuthLayout.jsx';
 import { DeleteNoteDialog } from '../components/DeleteNoteDialog.jsx';
 import { NoteCard } from '../components/NoteCard.jsx';
 import { NoteEditor } from '../components/NoteEditor.jsx';
+import { SearchBar } from '../components/SearchBar.jsx';
 import { useAction } from '../hooks/useAction.js';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { useNotes } from '../hooks/useNotes.js';
@@ -21,7 +22,9 @@ const noteViews = {
 export function NotesPage({ status = 'ACTIVE', label }) {
   const { token } = useAuth();
   const { labels } = useOutletContext();
-  const { notes, error, refresh } = useNotes(token, { status, labelId: label?.id, labelRevision: labels.revision });
+  const [search, setSearch] = useState('');
+  const query = search.trim();
+  const { notes, error, refresh } = useNotes(token, { status, labelId: label?.id, labelRevision: labels.revision, query });
   const { title, empty, detail, Icon } = noteViews[status];
   const canCreate = status === 'ACTIVE' && !label;
   const [labelTarget, setLabelTarget] = useState(null);
@@ -70,7 +73,9 @@ export function NotesPage({ status = 'ACTIVE', label }) {
     <section className="notes-page">
       <div className="notes-banner">
         <div>
-          <p className="notes-count">{notes ? notes.length + (notes.length === 1 ? ' note' : ' notes') : 'Your workspace'}</p>
+          <p className="notes-count" aria-live="polite">{notes
+            ? notes.length + (query ? notes.length === 1 ? ' match' : ' matches' : notes.length === 1 ? ' note' : ' notes')
+            : query ? 'Searching…' : 'Your workspace'}</p>
           <h1>{label?.name || title}</h1>
         </div>
         {canCreate && (
@@ -80,6 +85,7 @@ export function NotesPage({ status = 'ACTIVE', label }) {
         )}
       </div>
       <div className="notes-toolbar">
+        <SearchBar value={search} onChange={setSearch} />
         <div className="layout-switch" role="group" aria-label="Note layout">
           <button className="icon-button" type="button" title="Grid view" aria-label="Grid view"
             aria-pressed={layout === 'grid'} onClick={() => changeLayout('grid')}>
@@ -96,7 +102,15 @@ export function NotesPage({ status = 'ACTIVE', label }) {
       {error && <div className="request-error"><FormError error={error} />
         <button type="button" className="button button-secondary" onClick={refresh}>Try again</button></div>}
       {!notes && !error && <p className="loading-status" role="status">Loading notes…</p>}
-      {notes?.length === 0 && (
+      {notes?.length === 0 && query && (
+        <div className="empty-panel">
+          <span className="empty-icon"><Search size={26} aria-hidden="true" /></span>
+          <h2>No matching notes</h2>
+          <p>Try another word or clear the search to see this view again.</p>
+          <button type="button" className="button button-secondary" onClick={() => setSearch('')}>Clear search</button>
+        </div>
+      )}
+      {notes?.length === 0 && !query && (
         <div className="empty-panel">
           <span className="empty-icon"><Icon size={28} aria-hidden="true" /></span>
           <h2>{label ? 'No active notes with this label' : empty}</h2>
