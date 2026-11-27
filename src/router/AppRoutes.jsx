@@ -9,6 +9,8 @@ import { NotesPage } from '../pages/NotesPage.jsx';
 
 import { LabelPage } from '../pages/LabelPage.jsx';
 
+import { ImportPage } from '../pages/ImportPage.jsx';
+
 function RequireAuth() {
   const { token, user, checkError } = useAuth();
   if (user) return <Outlet />;
@@ -36,6 +38,7 @@ export default function AppRoutes() {
           <Route path="/archive" element={<NotesPage key="archive" status="ARCHIVED" />} />
           <Route path="/trash" element={<NotesPage key="trash" status="TRASHED" />} />
           <Route path="/labels/:labelId" element={<LabelPage />} />
+          <Route path="/imports" element={<ImportPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
