@@ -1,4 +1,4 @@
-import { Archive, LayoutGrid, Plus, Rows3, Search, StickyNote, Trash2 } from 'lucide-react';
+import { Archive, Bell, LayoutGrid, Plus, Rows3, Search, StickyNote, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { LabelNoteDialog } from '../components/LabelDialogs.jsx';
@@ -8,13 +8,15 @@ import { DeleteNoteDialog } from '../components/DeleteNoteDialog.jsx';
 import { NoteCard } from '../components/NoteCard.jsx';
 import { NoteEditor } from '../components/NoteEditor.jsx';
 import { SearchBar } from '../components/SearchBar.jsx';
+import { ReminderDialog } from '../components/ReminderDialog.jsx';
 import { useAction } from '../hooks/useAction.js';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { useNotes } from '../hooks/useNotes.js';
-import { changeNoteState, createNote, deleteNote, editNote } from '../services/noteService.js';
+import { changeNoteState, clearReminder, createNote, deleteNote, editNote, setReminder } from '../services/noteService.js';
 
 const noteViews = {
   ACTIVE: { title: 'Your notes', empty: 'No notes yet', detail: 'Create a note for an idea, a list, or anything you want to remember.', Icon: StickyNote },
+  REMINDERS: { title: 'Reminders', empty: 'No reminders yet', detail: 'Set a reminder from a note’s actions menu to see it here.', Icon: Bell },
   ARCHIVED: { title: 'Archive', empty: 'Nothing in Archive', detail: 'Archived notes are kept here until you need them again.', Icon: Archive },
   TRASHED: { title: 'Trash', empty: 'Trash is empty', detail: 'Notes you move to Trash can be restored or deleted here.', Icon: Trash2 },
 };
@@ -28,6 +30,7 @@ export function NotesPage({ status = 'ACTIVE', label }) {
   const { title, empty, detail, Icon } = noteViews[status];
   const canCreate = status === 'ACTIVE' && !label;
   const [labelTarget, setLabelTarget] = useState(null);
+  const [reminderTarget, setReminderTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const actions = useAction();
   const [editor, setEditor] = useState(null);
@@ -63,6 +66,13 @@ export function NotesPage({ status = 'ACTIVE', label }) {
     refresh();
   }
 
+  async function saveReminder(at) {
+    if (at) await setReminder(token, reminderTarget.id, at);
+    else await clearReminder(token, reminderTarget.id);
+    setReminderTarget(null);
+    refresh();
+  }
+
   const pinned = status === 'ACTIVE' ? notes?.filter((note) => note.pinned) : [];
   const others = pinned?.length ? notes.filter((note) => !note.pinned) : notes;
   const groups = pinned?.length
@@ -85,7 +95,7 @@ export function NotesPage({ status = 'ACTIVE', label }) {
         )}
       </div>
       <div className="notes-toolbar">
-        <SearchBar value={search} onChange={setSearch} />
+        {status !== 'REMINDERS' && <SearchBar value={search} onChange={setSearch} />}
         <div className="layout-switch" role="group" aria-label="Note layout">
           <button className="icon-button" type="button" title="Grid view" aria-label="Grid view"
             aria-pressed={layout === 'grid'} onClick={() => changeLayout('grid')}>
@@ -125,10 +135,11 @@ export function NotesPage({ status = 'ACTIVE', label }) {
           {header && <h2>{header}</h2>}
           <div className={'note-grid note-grid--' + layout}>
             {items.map((note) => <NoteCard key={note.id} note={note} onEdit={showEditor}
-              busy={actions.busy} onAction={changeState} onDelete={setDeleteTarget} onLabels={setLabelTarget} />)}
+              busy={actions.busy} onAction={changeState} onDelete={setDeleteTarget} onLabels={setLabelTarget} onReminder={setReminderTarget} />)}
           </div>
         </section>
       ))}
+      {reminderTarget && <ReminderDialog note={reminderTarget} onSave={saveReminder} onDismiss={() => setReminderTarget(null)} />}
       {labelTarget && <LabelNoteDialog note={labelTarget} labels={labels} onSave={saveLabels} onDismiss={() => setLabelTarget(null)} />}
       {deleteTarget && <DeleteNoteDialog note={deleteTarget} onConfirm={permanentlyDelete} onDismiss={() => setDeleteTarget(null)} />}
       {editor && <NoteEditor note={editor.note} onSave={save} onDismiss={() => setEditor(null)} />}

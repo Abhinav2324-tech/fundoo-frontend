@@ -32,6 +32,7 @@ export default function AppRoutes() {
       <Route element={<RequireAuth />}>
         <Route element={<WorkspaceLayout />}>
           <Route index element={<NotesPage key="active" />} />
+          <Route path="/reminders" element={<NotesPage key="reminders" status="REMINDERS" />} />
           <Route path="/archive" element={<NotesPage key="archive" status="ARCHIVED" />} />
           <Route path="/trash" element={<NotesPage key="trash" status="TRASHED" />} />
           <Route path="/labels/:labelId" element={<LabelPage />} />

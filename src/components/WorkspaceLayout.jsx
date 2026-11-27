@@ -1,4 +1,4 @@
-import { Archive, LogOut, Plus, StickyNote, Tag, Trash2 } from 'lucide-react';
+import { Archive, Bell, LogOut, Plus, StickyNote, Tag, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useLabels } from '../hooks/useLabels.js';
 import { ManageLabelsDialog } from './LabelDialogs.jsx';
@@ -18,6 +18,7 @@ export function WorkspaceLayout() {
         <Brand />
         <nav aria-label="Workspace">
           <NavLink to="/" end aria-label="Notes" title="Notes"><StickyNote size={20} aria-hidden="true" /> <span>Notes</span></NavLink>
+          <NavLink to="/reminders" aria-label="Reminders" title="Reminders"><Bell size={20} aria-hidden="true" /> <span>Reminders</span></NavLink>
           <NavLink to="/archive" aria-label="Archive" title="Archive"><Archive size={20} aria-hidden="true" /> <span>Archive</span></NavLink>
           <NavLink to="/trash" aria-label="Trash" title="Trash"><Trash2 size={20} aria-hidden="true" /> <span>Trash</span></NavLink>
         </nav>
