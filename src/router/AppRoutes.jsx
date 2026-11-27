@@ -3,6 +3,8 @@ import { WorkspaceLayout } from '../components/WorkspaceLayout.jsx';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { LoginPage, RegisterPage, VerifyEmailPage } from '../pages/AuthPages.jsx';
 
+import { ForgotPasswordPage, ResetPasswordPage } from '../pages/RecoveryPages.jsx';
+
 function RequireAuth() {
   const { token, user, checkError } = useAuth();
   if (user) return <Outlet />;
@@ -20,6 +22,8 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route element={<RequireAuth />}>
         <Route element={<WorkspaceLayout />}>

@@ -28,6 +28,7 @@ export function LoginPage() {
           <input name="email" type="email" autoComplete="username" required placeholder="you@example.com" />
         </label>
         <PasswordField name="password" autoComplete="current-password" required />
+        <Link className="form-aside-link" to="/forgot-password">Forgot password?</Link>
         <FormError error={error} />
         <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>

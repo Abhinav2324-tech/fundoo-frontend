@@ -81,6 +81,7 @@ a:hover { color: #103c35; }
 .auth-description { margin: .75rem 0 2rem; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
 .auth-mobile-brand { display: none; }
 .auth-foot { margin-top: 1.6rem; color: var(--muted); }
+.form-aside-link { justify-self: end; font-size: .91rem; }
 
 .form-stack { display: grid; gap: 1rem; }
 .field { min-width: 0; display: grid; gap: .45rem; color: var(--ink); font-weight: 750; font-size: .94rem; }
