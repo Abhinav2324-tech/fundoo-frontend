@@ -5,6 +5,7 @@ import { FormError } from './AuthLayout.jsx';
 import { Modal } from './Modal.jsx';
 
 export function NoteEditor({ note, onSave, onDismiss }) {
+  const readOnly = note?.trashed;
   const [color, setColor] = useState(note?.color || noteColors[0].value);
   const { busy, error, run } = useAction();
 
@@ -18,18 +19,18 @@ export function NoteEditor({ note, onSave, onDismiss }) {
   }
 
   return (
-    <Modal title={note ? 'Edit note' : 'New note'} busy={busy} onDismiss={onDismiss}>
+    <Modal title={readOnly ? 'View note' : note ? 'Edit note' : 'New note'} busy={busy} onDismiss={onDismiss}>
       <form className="form-stack" onSubmit={submit}>
         <label className="field">
           <span>Title</span>
-          <input name="title" autoFocus maxLength={200} defaultValue={note?.title} placeholder="Note title" />
+          <input name="title" readOnly={readOnly} autoFocus maxLength={200} defaultValue={note?.title} placeholder="Note title" />
         </label>
         <label className="field">
           <span>Note</span>
-          <textarea name="content" rows={7} maxLength={20000} defaultValue={note?.content}
+          <textarea name="content" readOnly={readOnly} rows={7} maxLength={20000} defaultValue={note?.content}
             placeholder="Write something to remember…" />
         </label>
-        <fieldset className="palette">
+        <fieldset className="palette" disabled={readOnly}>
           <legend>Note color</legend>
           <div className="palette-options">
             {noteColors.map((option) => (
@@ -43,8 +44,8 @@ export function NoteEditor({ note, onSave, onDismiss }) {
         </fieldset>
         <FormError error={error} />
         <footer className="modal-actions">
-          <button type="button" className="button button-secondary" disabled={busy} onClick={onDismiss}>Cancel</button>
-          <button className="button button-primary" disabled={busy}>{busy ? 'Saving…' : 'Save note'}</button>
+          <button type="button" className="button button-secondary" disabled={busy} onClick={onDismiss}>{readOnly ? 'Close' : 'Cancel'}</button>
+          {!readOnly && <button className="button button-primary" disabled={busy}>{busy ? 'Saving…' : 'Save note'}</button>}
         </footer>
       </form>
     </Modal>

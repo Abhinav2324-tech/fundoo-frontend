@@ -29,7 +29,9 @@ export default function AppRoutes() {
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route element={<RequireAuth />}>
         <Route element={<WorkspaceLayout />}>
-          <Route index element={<NotesPage />} />
+          <Route index element={<NotesPage key="active" />} />
+          <Route path="/archive" element={<NotesPage key="archive" status="ARCHIVED" />} />
+          <Route path="/trash" element={<NotesPage key="trash" status="TRASHED" />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

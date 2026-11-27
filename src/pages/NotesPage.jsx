@@ -1,15 +1,27 @@
-import { LayoutGrid, Plus, Rows3, StickyNote } from 'lucide-react';
+import { Archive, LayoutGrid, Plus, Rows3, StickyNote, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { FormError } from '../components/AuthLayout.jsx';
+import { DeleteNoteDialog } from '../components/DeleteNoteDialog.jsx';
 import { NoteCard } from '../components/NoteCard.jsx';
 import { NoteEditor } from '../components/NoteEditor.jsx';
+import { useAction } from '../hooks/useAction.js';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { useNotes } from '../hooks/useNotes.js';
-import { createNote, editNote } from '../services/noteService.js';
+import { changeNoteState, createNote, deleteNote, editNote } from '../services/noteService.js';
 
-export function NotesPage() {
+const noteViews = {
+  ACTIVE: { title: 'Your notes', empty: 'No notes yet', detail: 'Create a note for an idea, a list, or anything you want to remember.', Icon: StickyNote },
+  ARCHIVED: { title: 'Archive', empty: 'Nothing in Archive', detail: 'Archived notes are kept here until you need them again.', Icon: Archive },
+  TRASHED: { title: 'Trash', empty: 'Trash is empty', detail: 'Notes you move to Trash can be restored or deleted here.', Icon: Trash2 },
+};
+
+export function NotesPage({ status = 'ACTIVE' }) {
   const { token } = useAuth();
-  const { notes, error, refresh } = useNotes(token);
+  const { notes, error, refresh } = useNotes(token, status);
+  const { title, empty, detail, Icon } = noteViews[status];
+  const canCreate = status === 'ACTIVE';
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const actions = useAction();
   const [editor, setEditor] = useState(null);
   const [layout, setLayout] = useState(() => localStorage.getItem('fundoo.layout') === 'list' ? 'list' : 'grid');
   const showEditor = (note) => setEditor({ note });
@@ -27,16 +39,34 @@ export function NotesPage() {
     refresh();
   }
 
+  function changeState(note, action) {
+    actions.run(async () => { await changeNoteState(token, note.id, action); refresh(); });
+  }
+
+  async function permanentlyDelete() {
+    await deleteNote(token, deleteTarget.id);
+    setDeleteTarget(null);
+    refresh();
+  }
+
+  const pinned = status === 'ACTIVE' ? notes?.filter((note) => note.pinned) : [];
+  const others = pinned?.length ? notes.filter((note) => !note.pinned) : notes;
+  const groups = pinned?.length
+    ? [{ header: 'Pinned', items: pinned }, { header: 'Other notes', items: others }]
+    : [{ header: '', items: others }];
+
   return (
     <section className="notes-page">
       <div className="notes-banner">
         <div>
           <p className="notes-count">{notes ? notes.length + (notes.length === 1 ? ' note' : ' notes') : 'Your workspace'}</p>
-          <h1>Your notes</h1>
+          <h1>{title}</h1>
         </div>
-        <button type="button" className="button button-new" onClick={addNote}>
-          <Plus size={21} aria-hidden="true" /> New note
-        </button>
+        {canCreate && (
+          <button type="button" className="button button-new" onClick={addNote}>
+            <Plus size={21} aria-hidden="true" /> New note
+          </button>
+        )}
       </div>
       <div className="notes-toolbar">
         <div className="layout-switch" role="group" aria-label="Note layout">
@@ -51,24 +81,30 @@ export function NotesPage() {
         </div>
       </div>
 
+      <FormError error={actions.error} />
       {error && <div className="request-error"><FormError error={error} />
         <button type="button" className="button button-secondary" onClick={refresh}>Try again</button></div>}
       {!notes && !error && <p className="loading-status" role="status">Loading notes…</p>}
       {notes?.length === 0 && (
         <div className="empty-panel">
-          <span className="empty-icon"><StickyNote size={28} aria-hidden="true" /></span>
-          <h2>No notes yet</h2>
-          <p>Create a note for an idea, a list, or anything you want to remember.</p>
-          <button type="button" className="button button-secondary" onClick={addNote}>
+          <span className="empty-icon"><Icon size={28} aria-hidden="true" /></span>
+          <h2>{empty}</h2>
+          <p>{detail}</p>
+          {canCreate && <button type="button" className="button button-secondary" onClick={addNote}>
             <Plus size={19} aria-hidden="true" /> Create a note
-          </button>
+          </button>}
         </div>
       )}
-      {notes?.length > 0 && (
-        <div className={'note-grid note-grid--' + layout}>
-          {notes.map((note) => <NoteCard key={note.id} note={note} onEdit={showEditor} />)}
-        </div>
-      )}
+      {groups.filter(({ items }) => items?.length).map(({ header, items }) => (
+        <section className="note-group" key={header} aria-label={header || 'Notes'}>
+          {header && <h2>{header}</h2>}
+          <div className={'note-grid note-grid--' + layout}>
+            {items.map((note) => <NoteCard key={note.id} note={note} onEdit={showEditor}
+              busy={actions.busy} onAction={changeState} onDelete={setDeleteTarget} />)}
+          </div>
+        </section>
+      ))}
+      {deleteTarget && <DeleteNoteDialog note={deleteTarget} onConfirm={permanentlyDelete} onDismiss={() => setDeleteTarget(null)} />}
       {editor && <NoteEditor note={editor.note} onSave={save} onDismiss={() => setEditor(null)} />}
     </section>
   );

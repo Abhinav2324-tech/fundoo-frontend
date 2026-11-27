@@ -1,4 +1,4 @@
-import { LogOut, StickyNote } from 'lucide-react';
+import { Archive, LogOut, StickyNote, Trash2 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { Brand } from './Brand.jsx';
@@ -13,6 +13,8 @@ export function WorkspaceLayout() {
         <Brand />
         <nav aria-label="Workspace">
           <NavLink to="/" end aria-label="Notes" title="Notes"><StickyNote size={20} aria-hidden="true" /> <span>Notes</span></NavLink>
+          <NavLink to="/archive" aria-label="Archive" title="Archive"><Archive size={20} aria-hidden="true" /> <span>Archive</span></NavLink>
+          <NavLink to="/trash" aria-label="Trash" title="Trash"><Trash2 size={20} aria-hidden="true" /> <span>Trash</span></NavLink>
         </nav>
         <div className="account-box">
           <span className="avatar" aria-hidden="true">{initial}</span>
