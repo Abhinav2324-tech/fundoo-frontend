@@ -1,7 +1,7 @@
-import { Archive, ArchiveRestore, Ellipsis, Pin, PinOff, RotateCcw, Tag, Trash2 } from 'lucide-react';
+import { Archive, ArchiveRestore, Bell, Ellipsis, Pin, PinOff, RotateCcw, Tag, Trash2 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
-export function NoteActions({ note, busy, onAction, onDelete, onLabels }) {
+export function NoteActions({ note, busy, onAction, onDelete, onLabels, onReminder }) {
   const menu = useRef(null);
 
   useEffect(() => {
@@ -54,6 +54,9 @@ export function NoteActions({ note, busy, onAction, onDelete, onLabels }) {
             <>
               <button type="button" disabled={busy} onClick={() => run(() => onAction(note.archived ? 'UNARCHIVE' : 'ARCHIVE'))}>
                 <ArchiveIcon size={17} aria-hidden="true" /> {archiveLabel}
+              </button>
+              <button type="button" disabled={busy} onClick={() => run(onReminder)}>
+                <Bell size={17} aria-hidden="true" /> {note.reminderAt ? 'Edit reminder' : 'Set reminder'}
               </button>
               <button type="button" disabled={busy} onClick={() => run(onLabels)}>
                 <Tag size={17} aria-hidden="true" /> Labels

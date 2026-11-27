@@ -1,0 +1,41 @@
+import { useAction } from '../hooks/useAction.js';
+import { FormError } from './AuthLayout.jsx';
+import { Modal } from './Modal.jsx';
+
+function localDateTime(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+}
+
+export function ReminderDialog({ note, onSave, onDismiss }) {
+  const { busy, error, run } = useAction();
+
+  function submit(event) {
+    event.preventDefault();
+    const selected = new Date(new FormData(event.currentTarget).get('at'));
+    run(async () => {
+      if (!(selected.getTime() > Date.now())) throw new Error('Choose a date and time in the future.');
+      await onSave(selected.toISOString());
+    });
+  }
+
+  return (
+    <Modal title={note.reminderAt ? 'Edit reminder' : 'Set reminder'} busy={busy} onDismiss={onDismiss}>
+      <form className="form-stack" onSubmit={submit}>
+        <p className="dialog-copy">Fundoo Notes will send an email at the date and time you choose.</p>
+        <label className="field">
+          <span>Date and time</span>
+          <input name="at" type="datetime-local" defaultValue={localDateTime(note.reminderAt)}
+            min={localDateTime(new Date())} autoFocus required />
+        </label>
+        <FormError error={error} />
+        <footer className="modal-actions">
+          {note.reminderAt && <button type="button" className="button button-secondary" disabled={busy}
+            onClick={() => run(() => onSave(null))}>Clear reminder</button>}
+          <button className="button button-primary" disabled={busy}>{busy ? 'Saving…' : 'Save reminder'}</button>
+        </footer>
+      </form>
+    </Modal>
+  );
+}

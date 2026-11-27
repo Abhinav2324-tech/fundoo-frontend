@@ -428,3 +428,13 @@ a:hover { color: #103c35; }
   .search-bar > svg { width: 17px; }
   .layout-switch .icon-button { width: 1.9rem; }
 }
+
+.note-reminder {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: .18rem 1.05rem .35rem;
+  color: #2d5658;
+  font-size: .85rem;
+  font-weight: 720;
+}
