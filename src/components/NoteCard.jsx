@@ -10,7 +10,7 @@ function backgroundFor(color) {
   return brightness >= 165 ? clean : 'color-mix(in srgb, ' + clean + ' 40%, white)';
 }
 
-export function NoteCard({ note, onEdit, onAction, onDelete, busy }) {
+export function NoteCard({ note, onEdit, onAction, onDelete, onLabels, busy }) {
   const OpenIcon = note.trashed ? Eye : PencilLine;
   return (
     <article className="note-card" style={{ '--note-color': backgroundFor(note.color) }}>
@@ -20,9 +20,12 @@ export function NoteCard({ note, onEdit, onAction, onDelete, busy }) {
         </span>
         {note.content && <span className="note-card-body">{note.content}</span>}
       </button>
+      {note.labels?.length > 0 && <ul className="note-labels" aria-label="Note labels">
+        {note.labels.map(({ id, name }) => <li key={id}>{name}</li>)}
+      </ul>}
       <footer className="note-card-footer">
         <time dateTime={note.updatedAt}>{dateFormat.format(new Date(note.updatedAt))}</time>
-        <NoteActions note={note} busy={busy} onAction={(action) => onAction(note, action)} onDelete={() => onDelete(note)} />
+        <NoteActions note={note} busy={busy} onAction={(action) => onAction(note, action)} onDelete={() => onDelete(note)} onLabels={() => onLabels(note)} />
       </footer>
     </article>
   );

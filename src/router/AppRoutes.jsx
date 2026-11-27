@@ -7,6 +7,8 @@ import { ForgotPasswordPage, ResetPasswordPage } from '../pages/RecoveryPages.js
 
 import { NotesPage } from '../pages/NotesPage.jsx';
 
+import { LabelPage } from '../pages/LabelPage.jsx';
+
 function RequireAuth() {
   const { token, user, checkError } = useAuth();
   if (user) return <Outlet />;
@@ -32,6 +34,7 @@ export default function AppRoutes() {
           <Route index element={<NotesPage key="active" />} />
           <Route path="/archive" element={<NotesPage key="archive" status="ARCHIVED" />} />
           <Route path="/trash" element={<NotesPage key="trash" status="TRASHED" />} />
+          <Route path="/labels/:labelId" element={<LabelPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

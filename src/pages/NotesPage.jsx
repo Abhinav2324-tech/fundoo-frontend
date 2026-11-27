@@ -1,5 +1,8 @@
 import { Archive, LayoutGrid, Plus, Rows3, StickyNote, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
+import { LabelNoteDialog } from '../components/LabelDialogs.jsx';
+import { assignLabels } from '../services/labelService.js';
 import { FormError } from '../components/AuthLayout.jsx';
 import { DeleteNoteDialog } from '../components/DeleteNoteDialog.jsx';
 import { NoteCard } from '../components/NoteCard.jsx';
@@ -15,11 +18,13 @@ const noteViews = {
   TRASHED: { title: 'Trash', empty: 'Trash is empty', detail: 'Notes you move to Trash can be restored or deleted here.', Icon: Trash2 },
 };
 
-export function NotesPage({ status = 'ACTIVE' }) {
+export function NotesPage({ status = 'ACTIVE', label }) {
   const { token } = useAuth();
-  const { notes, error, refresh } = useNotes(token, status);
+  const { labels } = useOutletContext();
+  const { notes, error, refresh } = useNotes(token, { status, labelId: label?.id, labelRevision: labels.revision });
   const { title, empty, detail, Icon } = noteViews[status];
-  const canCreate = status === 'ACTIVE';
+  const canCreate = status === 'ACTIVE' && !label;
+  const [labelTarget, setLabelTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const actions = useAction();
   const [editor, setEditor] = useState(null);
@@ -49,6 +54,12 @@ export function NotesPage({ status = 'ACTIVE' }) {
     refresh();
   }
 
+  async function saveLabels(ids) {
+    await assignLabels(token, labelTarget.id, ids);
+    setLabelTarget(null);
+    refresh();
+  }
+
   const pinned = status === 'ACTIVE' ? notes?.filter((note) => note.pinned) : [];
   const others = pinned?.length ? notes.filter((note) => !note.pinned) : notes;
   const groups = pinned?.length
@@ -60,7 +71,7 @@ export function NotesPage({ status = 'ACTIVE' }) {
       <div className="notes-banner">
         <div>
           <p className="notes-count">{notes ? notes.length + (notes.length === 1 ? ' note' : ' notes') : 'Your workspace'}</p>
-          <h1>{title}</h1>
+          <h1>{label?.name || title}</h1>
         </div>
         {canCreate && (
           <button type="button" className="button button-new" onClick={addNote}>
@@ -88,8 +99,8 @@ export function NotesPage({ status = 'ACTIVE' }) {
       {notes?.length === 0 && (
         <div className="empty-panel">
           <span className="empty-icon"><Icon size={28} aria-hidden="true" /></span>
-          <h2>{empty}</h2>
-          <p>{detail}</p>
+          <h2>{label ? 'No active notes with this label' : empty}</h2>
+          <p>{label ? 'Assign this label to a note from its actions menu.' : detail}</p>
           {canCreate && <button type="button" className="button button-secondary" onClick={addNote}>
             <Plus size={19} aria-hidden="true" /> Create a note
           </button>}
@@ -100,10 +111,11 @@ export function NotesPage({ status = 'ACTIVE' }) {
           {header && <h2>{header}</h2>}
           <div className={'note-grid note-grid--' + layout}>
             {items.map((note) => <NoteCard key={note.id} note={note} onEdit={showEditor}
-              busy={actions.busy} onAction={changeState} onDelete={setDeleteTarget} />)}
+              busy={actions.busy} onAction={changeState} onDelete={setDeleteTarget} onLabels={setLabelTarget} />)}
           </div>
         </section>
       ))}
+      {labelTarget && <LabelNoteDialog note={labelTarget} labels={labels} onSave={saveLabels} onDismiss={() => setLabelTarget(null)} />}
       {deleteTarget && <DeleteNoteDialog note={deleteTarget} onConfirm={permanentlyDelete} onDismiss={() => setDeleteTarget(null)} />}
       {editor && <NoteEditor note={editor.note} onSave={save} onDismiss={() => setEditor(null)} />}
     </section>
