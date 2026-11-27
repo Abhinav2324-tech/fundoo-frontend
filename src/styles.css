@@ -438,3 +438,37 @@ a:hover { color: #103c35; }
   font-size: .85rem;
   font-weight: 720;
 }
+
+.import-page { display: grid; gap: 1.5rem; }
+.import-panel, .import-history {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1.12rem;
+  background: #fff;
+}
+.import-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1.05rem; }
+.import-panel .empty-icon { margin: 0; }
+.import-copy h2, .import-history h2 { margin-bottom: .4rem; font-size: 1.34rem; letter-spacing: -.045em; }
+.import-copy p { color: var(--muted); line-height: 1.5; }
+.import-template, .import-submit { justify-self: start; }
+.import-history { display: grid; gap: .65rem; }
+.import-history > .button { justify-self: start; }
+.import-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.import-result { border: 1px solid #dce6df; border-radius: .74rem; padding: .8rem; background: #fbfdfb; }
+.import-result-title { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.import-result-title > svg { color: #397366; flex: 0 0 auto; }
+.import-result-title > div { min-width: 0; flex: 1 1 11rem; overflow-wrap: anywhere; }
+.import-result-title p { color: var(--muted); font-size: .88rem; }
+.import-badge { padding: .23rem .56rem; border-radius: 999px; font-weight: 780; font-size: .85rem; }
+.import-badge--pending { color: #634715; background: #f8edca; }
+.import-badge--completed { color: #245748; background: #def2e7; }
+.import-badge--failed { color: #862e29; background: #f9e4df; }
+.import-errors { margin-top: .6rem; color: #7a322c; }
+.import-errors summary { cursor: pointer; font-weight: 700; width: fit-content; }
+.import-errors ul { margin: .35rem 0 0; padding-left: 1.3rem; }
+.field input[type="file"] { padding: .55rem; }
+.field input::file-selector-button { border: 0; border-radius: .45rem; background: #e1efe9; color: #245749; padding: .47rem; margin-right: .45rem; cursor: pointer; }
+@media (max-width: 540px) {
+  .import-panel { grid-template-columns: minmax(0, 1fr); }
+  .import-result-title > div { flex-basis: 7rem; }
+}
