@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout, FormError, PasswordField } from '../components/AuthLayout.jsx';
+import { EmailCodeFields } from '../components/EmailCodeFields.jsx';
 import { useAction } from '../hooks/useAction.js';
 import { useAuth } from '../hooks/useAuth.jsx';
 import * as auth from '../services/authService.js';
@@ -33,35 +34,22 @@ export function LoginPage() {
         <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
       <p className="auth-foot">New here? <Link to="/register">Create an account</Link></p>
+      <p className="auth-foot"><Link to="/verify-email">Verify your email</Link></p>
     </AuthLayout>
   );
 }
 
 export function RegisterPage() {
-  const [email, setEmail] = useState('');
-  const [resent, setResent] = useState(false);
   const { busy, error, run } = useAction();
-
-  if (email) {
-    return (
-      <AuthLayout title="Check your inbox" description={'We sent a verification link to ' + email + '.'}>
-        <div className="form-stack">
-          <FormError error={error} />
-          {resent && <p className="notice" role="status">A new link is on its way.</p>}
-          <button className="button button-secondary" type="button" disabled={busy}
-            onClick={() => run(async () => { await auth.resendVerification(email); setResent(true); })}>
-            Resend verification email
-          </button>
-          <Link to="/login">Back to sign in</Link>
-        </div>
-      </AuthLayout>
-    );
-  }
+  const navigate = useNavigate();
 
   function submit(event) {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(event.currentTarget));
-    run(async () => { await auth.register(values); setEmail(values.email); });
+    run(async () => {
+      await auth.register(values);
+      navigate('/verify-email', { state: { email: values.email, sent: true } });
+    });
   }
 
   return (
@@ -86,21 +74,49 @@ export function RegisterPage() {
 }
 
 export function VerifyEmailPage() {
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
   const token = new URLSearchParams(hash.slice(1)).get('token');
+  const [email, setEmail] = useState(state?.email || '');
   const [verified, setVerified] = useState(false);
+  const [resent, setResent] = useState(false);
   const { busy, error, run } = useAction();
+
+  function submit(event) {
+    event.preventDefault();
+    const code = new FormData(event.currentTarget).get('code');
+    run(async () => {
+      await auth.verifyEmail(token ? { token } : { email, code });
+      setVerified(true);
+    });
+  }
+
+  function resend() {
+    const value = email.trim();
+    if (!value) return;
+    run(async () => {
+      await auth.resendVerification(value);
+      setResent(true);
+    });
+  }
 
   return (
     <AuthLayout title={verified ? 'Email verified' : 'Verify your email'}
-      description={verified ? 'Your Fundoo Notes account is ready.' : 'Confirm this address to activate your account.'}>
+      description={verified ? 'Your Fundoo Notes account is ready.'
+        : token ? 'Confirm this address to activate your account.'
+        : state?.sent ? 'We sent a six-digit code to your email. It expires in 10 minutes.'
+        : 'Enter the six-digit code from your email to activate your account.'}>
       <div className="form-stack">
-        <FormError error={error || (!token ? 'Open the verification link from your email.' : '')} />
-        {!verified && token && (
-          <button className="button button-primary" type="button" disabled={busy}
-            onClick={() => run(async () => { await auth.verifyEmail(token); setVerified(true); })}>
-            {busy ? 'Verifying…' : 'Verify email'}
-          </button>
+        {!verified && (
+          <form className="form-stack" onSubmit={submit}>
+            {!token && <EmailCodeFields email={email} onEmailChange={setEmail} />}
+            <FormError error={error} />
+            {resent && <p className="notice" role="status">If a new code is available, it will arrive by email.</p>}
+            <button className="button button-primary" type="submit" disabled={busy}>
+              {busy ? 'Working…' : 'Verify email'}
+            </button>
+            {!token && <button className="button button-secondary" type="button" disabled={busy || !email.trim()}
+              onClick={resend}>Resend verification code</button>}
+          </form>
         )}
         <Link to="/login">Continue to sign in</Link>
       </div>
