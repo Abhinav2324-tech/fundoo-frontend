@@ -8,7 +8,7 @@ This repository contains the browser interface, built with HTML, CSS, JavaScript
 
 ## What you can do
 
-- Register, verify your email, sign in, and reset your password.
+- Register and verify your email using a six-digit code. Sign in or reset your password with a separate email code.
 - Create, edit, color, and pin notes. Switch between grid and list views.
 - Organize notes with labels, search by keyword, and use Archive or Trash. Restore trashed notes or delete them permanently.
 - Schedule or clear an email reminder. The signed-in workspace also shows a pop-up with a short chime when a reminder is due.
@@ -28,7 +28,7 @@ npm ci
 npm run dev
 ~~~
 
-3. Open [Fundoo Notes](http://127.0.0.1:5173/), create an account, and follow the verification link in [Mailpit](http://127.0.0.1:8025/). Then sign in to the workspace.
+3. Open [Fundoo Notes](http://127.0.0.1:5173/), create an account, and enter the six-digit verification code from [Mailpit](http://127.0.0.1:8025/). Then sign in to the workspace.
 
 Mailpit captures messages from the local backend for testing. With that setup, verification, password reset, and reminder emails appear in Mailpit instead of your personal inbox.
 
