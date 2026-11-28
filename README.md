@@ -71,4 +71,4 @@ Stop the development server before previewing on the same port. The production f
 
 ## Git workflow
 
-Start work from the latest `develop`. Create a branch such as `feature/UC7/reminder-notifications`, commit with the `[Abhinav]:` prefix, push the branch, and merge its pull request into `develop`. The default `main` branch holds this README.
+Start work from the latest `develop`. Create a branch such as `feature/UC8/reminder-scheduling-ui`, commit with the `[Abhinav]:` prefix, push the branch, and merge its pull request into `develop`. The default `main` branch holds this README.
