@@ -1,3 +1,6 @@
+/*
+ * Displays incoming reminder alerts and allows the user to dismiss them.
+ */
 import { BellRing, Volume2, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -10,10 +13,13 @@ const recentWindow = 60_000;
 const deduplicationWindow = 86_400_000;
 
 function useChime() {
+  // Set up the state and effects that keep this view synchronized.
   const audio = useRef(null);
 
+  // Subscribe while this view is active and remove the listener when it is no longer needed.
   useEffect(() => {
     function enableSound() {
+      // Prepare audio playback during a user interaction so alerts can use it later.
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return;
       try {
@@ -56,6 +62,7 @@ function useChime() {
 }
 
 function claimReminders(storageKey, now, candidates) {
+  // Look up the item used by this operation.
   try {
     const seen = JSON.parse(localStorage.getItem(storageKey) || '{}');
     const recent = Object.fromEntries(Object.entries(seen)
@@ -72,9 +79,11 @@ function claimReminders(storageKey, now, candidates) {
 }
 
 export function ReminderAlerts({ token, accountId }) {
+  // Set up the state and effects that keep this view synchronized.
   const [alerts, setAlerts] = useState([]);
   const playChime = useChime();
 
+  // Cancel this request when the view changes so its stale result cannot replace the current data.
   useEffect(() => {
     const openedAt = Date.now();
     const announced = new Set();
@@ -83,6 +92,7 @@ export function ReminderAlerts({ token, accountId }) {
     let request;
 
     async function check() {
+      // Check for due reminders and update the notifications shown to the user.
       clearTimeout(timer);
       request?.abort();
       const controller = new AbortController();
@@ -96,6 +106,7 @@ export function ReminderAlerts({ token, accountId }) {
         const now = Date.now();
         const due = [];
         const backgroundDelay = document.visibilityState === 'hidden' ? 2000 : 0;
+        // Visit each note in the reminders.
         for (const note of reminders) {
           const at = Date.parse(note.reminderAt);
           const notifyAt = at + backgroundDelay;

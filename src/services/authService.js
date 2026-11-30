@@ -1,5 +1,10 @@
+/*
+ * Defines the HTTP calls used for Fundoo account and authentication
+ * operations.
+ */
 import { request } from '../utils/apiClient.js';
 
+// Expose this value to the modules that import it.
 export const register = (body) => request('/auth/register', { method: 'POST', body });
 export const login = (body) => request('/auth/login', { method: 'POST', body });
 export const verifyEmail = (body) => request('/auth/verify-email', { method: 'POST', body });

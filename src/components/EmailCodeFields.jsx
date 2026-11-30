@@ -1,3 +1,8 @@
+/*
+ * Renders the email code controls and forwards verification and resend
+ * interactions.
+ */
+// Expose this value to the modules that import it.
 export function EmailCodeFields({ email, onEmailChange }) {
   return (
     <>

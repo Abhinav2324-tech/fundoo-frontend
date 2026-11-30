@@ -1,3 +1,7 @@
+/*
+ * Implements the account recovery screens and validates the values collected
+ * at each step.
+ */
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout, FormError, PasswordField } from '../components/AuthLayout.jsx';
@@ -10,6 +14,7 @@ export function ForgotPasswordPage() {
   const navigate = useNavigate();
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const email = new FormData(event.currentTarget).get('email');
     run(async () => {
@@ -43,6 +48,7 @@ export function ResetPasswordPage() {
   const { busy, error, run } = useAction();
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const values = new FormData(event.currentTarget);
     run(async () => {

@@ -1,3 +1,7 @@
+/*
+ * Defines the HTTP calls used to submit note imports and fetch their
+ * results.
+ */
 import { request, requestResponse } from '../utils/apiClient.js';
 
 export function uploadWorkbook(token, file) {
@@ -9,6 +13,7 @@ export function uploadWorkbook(token, file) {
 export const listImports = (token, signal) => request('/imports', { token, signal });
 
 export async function downloadTemplate(token) {
+  // Create object URL using the supplied values.
   const response = await requestResponse('/imports/template', { token });
   const url = URL.createObjectURL(await response.blob());
   const download = document.createElement('a');

@@ -1,3 +1,7 @@
+/*
+ * Implements the Fundoo account forms and connects their submissions to the
+ * authentication flow.
+ */
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout, FormError, PasswordField } from '../components/AuthLayout.jsx';
@@ -13,6 +17,7 @@ export function LoginPage() {
   if (user) return <Navigate to="/" replace />;
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const values = Object.fromEntries(new FormData(event.currentTarget));
     run(async () => {
@@ -44,6 +49,7 @@ export function RegisterPage() {
   const navigate = useNavigate();
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const values = Object.fromEntries(new FormData(event.currentTarget));
     run(async () => {
@@ -74,6 +80,7 @@ export function RegisterPage() {
 }
 
 export function VerifyEmailPage() {
+  // Check the email before continuing with the operation.
   const { hash, state } = useLocation();
   const token = new URLSearchParams(hash.slice(1)).get('token');
   const [email, setEmail] = useState(state?.email || '');
@@ -82,6 +89,7 @@ export function VerifyEmailPage() {
   const { busy, error, run } = useAction();
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const code = new FormData(event.currentTarget).get('code');
     run(async () => {

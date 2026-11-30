@@ -1,7 +1,12 @@
+/*
+ * Gives account screens a common page layout and displays their supplied
+ * form content.
+ */
 import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { Brand } from './Brand.jsx';
 
+// Expose this value to the modules that import it.
 export function AuthLayout({ title, description, children }) {
   return (
     <main className="auth-page">

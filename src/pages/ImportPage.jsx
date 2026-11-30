@@ -1,3 +1,7 @@
+/*
+ * Handles spreadsheet selection, note import submission, and display of
+ * import progress or results.
+ */
 import { Download, FileSpreadsheet, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FormError } from '../components/AuthLayout.jsx';
@@ -34,6 +38,7 @@ function ImportResult({ entry }) {
 }
 
 export function ImportPage() {
+  // Set up the state and effects that keep this view synchronized.
   const { token } = useAuth();
   const upload = useAction();
   const template = useAction();
@@ -41,10 +46,12 @@ export function ImportPage() {
   const [loadError, setLoadError] = useState('');
   const [version, setVersion] = useState(0);
 
+  // Cancel this request when the view changes so its stale result cannot replace the current data.
   useEffect(() => {
     const controller = new AbortController();
     let timer;
     async function refresh() {
+      // Request the latest import status before updating the result view.
       try {
         const jobs = await listImports(token, controller.signal);
         if (controller.signal.aborted) return;
@@ -60,6 +67,7 @@ export function ImportPage() {
   }, [token, version]);
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const form = event.currentTarget;
     const file = new FormData(form).get('workbook');
