@@ -1,3 +1,8 @@
+/*
+ * Defines Fundoo page layouts, shared control styling, and responsive
+ * workspace rules.
+ */
+/* Define colors and sizing values shared by the interface. */
 :root {
   font-family: "DM Sans Variable", system-ui, sans-serif;
   color: #142a32;
@@ -15,6 +20,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Set the document's default appearance and spacing. */
 body { margin: 0; min-width: 320px; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
@@ -46,6 +52,7 @@ a:hover { color: #103c35; }
 }
 .brand-suffix { font-weight: 580; }
 
+/* Group the shared account-screen styles. */
 .auth-page {
   min-height: 100svh;
   display: grid;
@@ -137,6 +144,7 @@ a:hover { color: #103c35; }
 .notice-error { background: #fcece7; color: #8d3028; }
 .screen-message { min-height: 100svh; display: grid; gap: 1rem; place-content: center; text-align: center; padding: 1rem; }
 
+/* Lay out the main workspace and its navigation. */
 .workspace {
   min-height: 100svh;
   display: grid;
@@ -194,6 +202,7 @@ a:hover { color: #103c35; }
 .workspace-main { min-width: 0; padding: clamp(1.25rem, 4vw, 3.4rem); }
 .workspace-main > h1 { font-size: 2.4rem; letter-spacing: -.065em; }
 
+/* Override the base layout for screens that match this media query. */
 @media (max-width: 760px) {
   .auth-page { grid-template-columns: 1fr; padding: 0; }
   .auth-art { display: none; }
