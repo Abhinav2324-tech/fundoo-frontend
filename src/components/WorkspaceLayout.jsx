@@ -1,8 +1,13 @@
+/*
+ * Provides the shared workspace structure, navigation, and children used by
+ * the note screens.
+ */
 import { LogOut, StickyNote } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { Brand } from './Brand.jsx';
 
+// Expose this value to the modules that import it.
 export function WorkspaceLayout() {
   const { user, signOut } = useAuth();
   const initial = user.displayName.trim().charAt(0).toUpperCase();

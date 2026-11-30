@@ -1,3 +1,7 @@
+/*
+ * Maps Fundoo URLs to account and workspace pages and applies the route
+ * access rules.
+ */
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { WorkspaceLayout } from '../components/WorkspaceLayout.jsx';
 import { useAuth } from '../hooks/useAuth.jsx';
@@ -8,6 +12,7 @@ import { ForgotPasswordPage, ResetPasswordPage } from '../pages/RecoveryPages.js
 import { NotesPage } from '../pages/NotesPage.jsx';
 
 function RequireAuth() {
+  // Keep the shared values together for the operations below.
   const { token, user, checkError } = useAuth();
   if (user) return <Outlet />;
   if (!token) return <Navigate to="/login" replace />;

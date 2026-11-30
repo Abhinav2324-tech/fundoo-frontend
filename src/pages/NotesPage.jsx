@@ -1,3 +1,6 @@
+/*
+ * Builds the notes workspace from the current note data, view, and actions.
+ */
 import { LayoutGrid, Plus, Rows3, StickyNote } from 'lucide-react';
 import { useState } from 'react';
 import { FormError } from '../components/AuthLayout.jsx';
@@ -8,6 +11,7 @@ import { useNotes } from '../hooks/useNotes.js';
 import { createNote, editNote } from '../services/noteService.js';
 
 export function NotesPage() {
+  // Look up the item used by this operation.
   const { token } = useAuth();
   const { notes, error, refresh } = useNotes(token);
   const [editor, setEditor] = useState(null);
@@ -21,6 +25,7 @@ export function NotesPage() {
   }
 
   async function save(values) {
+    // Save the current editor values and refresh the workspace state as needed.
     if (editor.note) await editNote(token, editor.note.id, values);
     else await createNote(token, values);
     setEditor(null);
