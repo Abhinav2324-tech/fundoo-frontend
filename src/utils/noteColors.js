@@ -1,3 +1,8 @@
+/*
+ * Defines the note color choices and the display rules used by note
+ * controls.
+ */
+// Keep color labels and values paired for the note picker.
 export const noteColors = [
   { name: 'White', value: '#FFFFFF' },
   { name: 'Apricot', value: '#FFDED3' },

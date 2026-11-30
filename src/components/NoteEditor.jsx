@@ -1,3 +1,7 @@
+/*
+ * Maintains the note editing form and passes its values to the page that
+ * saves the note.
+ */
 import { useState } from 'react';
 import { useAction } from '../hooks/useAction.js';
 import { noteColors } from '../utils/noteColors.js';
@@ -10,6 +14,7 @@ export function NoteEditor({ note, onSave, onDismiss }) {
   const { busy, error, run } = useAction();
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const { title, content } = Object.fromEntries(new FormData(event.currentTarget));
     run(async () => {
