@@ -1,3 +1,6 @@
+/*
+ * Wraps asynchronous UI actions with shared pending and error state.
+ */
 import { useState } from 'react';
 
 export function useAction() {
@@ -5,6 +8,7 @@ export function useAction() {
   const [error, setError] = useState('');
 
   async function run(action) {
+    // Track this asynchronous action and expose its pending and error state to the caller.
     setBusy(true);
     setError('');
     try {
