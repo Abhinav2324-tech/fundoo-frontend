@@ -1,5 +1,10 @@
+/*
+ * Renders the shared Fundoo brand mark used across account and workspace
+ * screens.
+ */
 import { NotebookPen } from 'lucide-react';
 
+// Expose this value to the modules that import it.
 export function Brand() {
   return (
     <span className="brand">

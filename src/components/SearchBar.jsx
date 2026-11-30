@@ -1,5 +1,9 @@
+/*
+ * Renders the query input and reports changes to the surrounding workspace.
+ */
 import { Search, X } from 'lucide-react';
 
+// Expose this value to the modules that import it.
 export function SearchBar({ value, onChange }) {
   return (
     <div className="search-bar" role="search">

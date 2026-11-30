@@ -1,3 +1,7 @@
+/*
+ * Renders the dialogs used to manage note labels and delivers confirmed
+ * changes to the caller.
+ */
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useAction } from '../hooks/useAction.js';
@@ -6,11 +10,13 @@ import { FormError } from './AuthLayout.jsx';
 import { Modal } from './Modal.jsx';
 
 export function ManageLabelsDialog({ token, labels, onDismiss }) {
+  // Create label using the supplied values.
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
   const { busy, error, run } = useAction();
 
   function submit(event, target) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const form = event.currentTarget;
     const name = new FormData(form).get('name').trim();
@@ -28,6 +34,7 @@ export function ManageLabelsDialog({ token, labels, onDismiss }) {
   }
 
   function remove() {
+    // Delete label using the supplied values.
     run(async () => {
       await deleteLabel(token, deleting.id);
       setDeleting(null);
@@ -95,6 +102,7 @@ export function LabelNoteDialog({ note, labels, onSave, onDismiss }) {
   const { busy, error, run } = useAction();
 
   function toggle(id) {
+    // Remove the selected record from storage.
     setSelected((current) => {
       const next = new Set(current);
       if (next.has(id)) next.delete(id);
@@ -104,6 +112,7 @@ export function LabelNoteDialog({ note, labels, onSave, onDismiss }) {
   }
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const currentIds = labels.items.filter(({ id }) => selected.has(id)).map(({ id }) => id);
     run(() => onSave(currentIds));

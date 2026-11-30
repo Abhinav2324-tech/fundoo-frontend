@@ -1,17 +1,24 @@
+/*
+ * Collects the reminder date and time for a note and passes the selection to
+ * its caller.
+ */
 import { useAction } from '../hooks/useAction.js';
 import { FormError } from './AuthLayout.jsx';
 import { Modal } from './Modal.jsx';
 
 function localDateTime(value) {
+  // Prepare the date and time value in the format expected by the form control.
   if (!value) return '';
   const date = new Date(value);
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
 
 export function ReminderDialog({ note, onSave, onDismiss }) {
+  // Look up the time used by this operation.
   const { busy, error, run } = useAction();
 
   function submit(event) {
+    // Keep the form on this page while the handler processes the submission.
     event.preventDefault();
     const selected = new Date(new FormData(event.currentTarget).get('at'));
     run(async () => {
