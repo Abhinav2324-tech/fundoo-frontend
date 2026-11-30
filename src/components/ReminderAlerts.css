@@ -1,3 +1,7 @@
+/*
+ * Styles the reminder notification container and its alert controls.
+ */
+/* Set the reminder alert's position and visual layout. */
 .reminder-alerts {
   position: fixed;
   right: 1rem;

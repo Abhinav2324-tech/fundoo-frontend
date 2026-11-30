@@ -1,3 +1,6 @@
+/*
+ * Builds the notes workspace from the current note data, view, and actions.
+ */
 import { Archive, Bell, LayoutGrid, Plus, Rows3, Search, StickyNote, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
@@ -22,6 +25,7 @@ const noteViews = {
 };
 
 export function NotesPage({ status = 'ACTIVE', label }) {
+  // Look up the item used by this operation.
   const { token } = useAuth();
   const { labels } = useOutletContext();
   const [search, setSearch] = useState('');
@@ -44,6 +48,7 @@ export function NotesPage({ status = 'ACTIVE', label }) {
   }
 
   async function save(values) {
+    // Save the current editor values and refresh the workspace state as needed.
     if (editor.note) await editNote(token, editor.note.id, values);
     else await createNote(token, values);
     setEditor(null);
@@ -51,22 +56,26 @@ export function NotesPage({ status = 'ACTIVE', label }) {
   }
 
   function changeState(note, action) {
+    // Send the selected lifecycle action for the current note.
     actions.run(async () => { await changeNoteState(token, note.id, action); refresh(); });
   }
 
   async function permanentlyDelete() {
+    // Delete note using the supplied values.
     await deleteNote(token, deleteTarget.id);
     setDeleteTarget(null);
     refresh();
   }
 
   async function saveLabels(ids) {
+    // Submit the editor's selected labels for the note.
     await assignLabels(token, labelTarget.id, ids);
     setLabelTarget(null);
     refresh();
   }
 
   async function saveReminder(at) {
+    // Pass the editor's reminder values to the note action.
     if (at) await setReminder(token, reminderTarget.id, at);
     else await clearReminder(token, reminderTarget.id);
     setReminderTarget(null);
