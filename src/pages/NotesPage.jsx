@@ -1,3 +1,6 @@
+/*
+ * Builds the notes workspace from the current note data, view, and actions.
+ */
 import { Archive, LayoutGrid, Plus, Rows3, StickyNote, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { FormError } from '../components/AuthLayout.jsx';
@@ -16,6 +19,7 @@ const noteViews = {
 };
 
 export function NotesPage({ status = 'ACTIVE' }) {
+  // Look up the item used by this operation.
   const { token } = useAuth();
   const { notes, error, refresh } = useNotes(token, status);
   const { title, empty, detail, Icon } = noteViews[status];
@@ -33,6 +37,7 @@ export function NotesPage({ status = 'ACTIVE' }) {
   }
 
   async function save(values) {
+    // Save the current editor values and refresh the workspace state as needed.
     if (editor.note) await editNote(token, editor.note.id, values);
     else await createNote(token, values);
     setEditor(null);
@@ -40,10 +45,12 @@ export function NotesPage({ status = 'ACTIVE' }) {
   }
 
   function changeState(note, action) {
+    // Send the selected lifecycle action for the current note.
     actions.run(async () => { await changeNoteState(token, note.id, action); refresh(); });
   }
 
   async function permanentlyDelete() {
+    // Delete note using the supplied values.
     await deleteNote(token, deleteTarget.id);
     setDeleteTarget(null);
     refresh();

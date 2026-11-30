@@ -1,7 +1,12 @@
+/*
+ * Displays the note deletion confirmation and forwards the selected action
+ * to its caller.
+ */
 import { useAction } from '../hooks/useAction.js';
 import { FormError } from './AuthLayout.jsx';
 import { Modal } from './Modal.jsx';
 
+// Expose this value to the modules that import it.
 export function DeleteNoteDialog({ note, onConfirm, onDismiss }) {
   const { busy, error, run } = useAction();
 

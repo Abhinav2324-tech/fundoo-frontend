@@ -1,11 +1,17 @@
+/*
+ * Renders the available note actions and forwards the user's selections.
+ */
 import { Archive, ArchiveRestore, Ellipsis, Pin, PinOff, RotateCcw, Trash2 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 export function NoteActions({ note, busy, onAction, onDelete }) {
+  // Set up the state and effects that keep this view synchronized.
   const menu = useRef(null);
 
+  // Subscribe while this view is active and remove the listener when it is no longer needed.
   useEffect(() => {
     function closeOutside(event) {
+      // Dismiss the menu when the user clicks outside its controls.
       if (!menu.current?.contains(event.target) && menu.current?.open) menu.current.open = false;
     }
     document.addEventListener('pointerdown', closeOutside);
