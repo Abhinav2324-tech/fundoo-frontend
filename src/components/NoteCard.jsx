@@ -1,9 +1,14 @@
+/*
+ * Displays a note and connects its visible controls to the workspace
+ * actions.
+ */
 import { Eye, PencilLine } from 'lucide-react';
 import { NoteActions } from './NoteActions.jsx';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
 function backgroundFor(color) {
+  // Choose the card background from the note's assigned color.
   const clean = /^#[0-9a-f]{6}$/i.test(color) ? color : '#FFFFFF';
   const [red, green, blue] = [1, 3, 5].map((index) => Number.parseInt(clean.slice(index, index + 2), 16));
   const brightness = .2126 * red + .7152 * green + .0722 * blue;

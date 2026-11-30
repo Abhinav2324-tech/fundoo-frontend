@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+  Provides the Fundoo HTML document, React mount point, and module entry
+  script.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,7 +12,9 @@
     <title>Fundoo Notes</title>
   </head>
   <body>
+    <!-- React mounts the application inside this element. -->
     <div id="root"></div>
+    <!-- Load the frontend entry module after the page markup. -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
