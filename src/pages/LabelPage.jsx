@@ -1,8 +1,13 @@
+/*
+ * Shows notes associated with a selected label and provides the associated
+ * note actions.
+ */
 import { Tag } from 'lucide-react';
 import { Link, useOutletContext, useParams } from 'react-router-dom';
 import { FormError } from '../components/AuthLayout.jsx';
 import { NotesPage } from './NotesPage.jsx';
 
+// Expose this value to the modules that import it.
 export function LabelPage() {
   const { labelId } = useParams();
   const { labels } = useOutletContext();

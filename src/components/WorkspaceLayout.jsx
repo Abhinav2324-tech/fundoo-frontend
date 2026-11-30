@@ -1,3 +1,7 @@
+/*
+ * Provides the shared workspace structure, navigation, and children used by
+ * the note screens.
+ */
 import { Archive, Bell, LogOut, Plus, StickyNote, Tag, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useLabels } from '../hooks/useLabels.js';
@@ -6,6 +10,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { Brand } from './Brand.jsx';
 
+// Expose this value to the modules that import it.
 export function WorkspaceLayout() {
   const { user, token, signOut } = useAuth();
   const labels = useLabels(token);
