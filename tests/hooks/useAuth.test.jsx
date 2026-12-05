@@ -7,6 +7,10 @@ import { AuthProvider, useAuth } from "../../src/hooks/useAuth.jsx";
 import * as auth from "../../src/services/authService.js";
 
 beforeEach(() => {
+  // jsdom omits the native dialog method. Supply its open-state effect.
+  if (!HTMLDialogElement.prototype.showModal) {
+    HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  }
   // Give each test a fresh browser session and clean spy history.
   sessionStorage.clear();
   localStorage.clear();

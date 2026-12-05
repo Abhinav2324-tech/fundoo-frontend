@@ -6,6 +6,10 @@ import { act, cleanup, fireEvent, render, renderHook, screen, waitFor, within } 
 import { Brand } from "../../src/components/Brand.jsx";
 
 beforeEach(() => {
+  // jsdom omits the native dialog method. Supply its open-state effect.
+  if (!HTMLDialogElement.prototype.showModal) {
+    HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  }
   // Give each test a fresh browser session and clean spy history.
   sessionStorage.clear();
   localStorage.clear();
